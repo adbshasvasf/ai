@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Agent 项目成果 Demo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: #f8fafc;
+      line-height: 1.7;
+    }
+
+    .hero {
+      padding: 80px 10%;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 20px;
+      max-width: 900px;
+      color: #cbd5e1;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #2563eb;
+      padding: 8px 18px;
+      border-radius: 999px;
+      margin-top: 25px;
+      font-size: 14px;
+    }
+
+    .section {
+      padding: 60px 10%;
+    }
+
+    .section-title {
+      font-size: 36px;
+      margin-bottom: 35px;
+      font-weight: 700;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 28px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #3b82f6;
+    }
+
+    .card h3 {
+      font-size: 24px;
+      margin-bottom: 18px;
+      color: #60a5fa;
+    }
+
+    .label {
+      font-weight: 700;
+      color: #f8fafc;
+      margin-top: 14px;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-top: 10px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      color: #cbd5e1;
+    }
+
+    .flow {
+      margin-top: 18px;
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 18px;
+      overflow-x: auto;
+      color: #93c5fd;
+      border: 1px dashed #3b82f6;
+      font-size: 14px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 35px;
+    }
+
+    .metric {
+      background: #111827;
+      border-radius: 16px;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .metric h2 {
+      font-size: 42px;
+      color: #3b82f6;
+      margin-bottom: 8px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 40px;
+      color: #94a3b8;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <h1>AI Agent 项目成果 Demo</h1>
+    <p>
+      基于 Multi-Agent + Long Chain Reasoning 构建的 AI 自动化系统案例展示，涵盖数据分析、代码重构、自动化工作流等真实落地场景。
+    </p>
+    <div class="tag">Multi-Agent / ReAct / RAG / Tool Calling / LLM Workflow</div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">项目案例 1：自动化代码重构 Agent</h2>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>核心痛点</h3>
+        <p>
+          大型代码仓库技术债累积严重，人工 Code Review 与架构治理效率低，重构后容易引入隐性 Bug。
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>核心逻辑流</h3>
+
+        <div class="label">多 Agent 协作：</div>
+        <ul>
+          <li>Codebase Agent：扫描代码仓库</li>
+          <li>Refactor Agent：生成重构方案</li>
+          <li>Test Agent：运行测试与静态检查</li>
+          <li>Fix Agent：自动修复失败用例</li>
+          <li>Review Agent：生成 PR 与风险评估</li>
+        </ul>
+
+        <div class="flow">
+          代码扫描 → 技术债识别 → 生成重构方案 → 自动修改 → 测试 → Bug修复 → 再测试 → 自动生成PR
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>项目成果</h3>
+        <ul>
+          <li>代码规范治理效率提升 80%</li>
+          <li>减少大量重复性人工 Review</li>
+          <li>支持自动闭环修复与 CI/CD 集成</li>
+          <li>已在 20+ 人后端团队落地</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">项目案例 2：企业数据分析 Agent</h2>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>核心痛点</h3>
+        <p>
+          业务团队严重依赖数据分析师，日常归因分析与报表需求响应慢，分析流程高度人工化。
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>核心逻辑流</h3>
+
+        <div class="label">长链推理 + 多 Agent：</div>
+        <ul>
+          <li>Planner Agent：任务拆解</li>
+          <li>Schema Agent：理解数据库结构</li>
+          <li>SQL Agent：生成并执行 SQL</li>
+          <li>Analysis Agent：异常分析与归因</li>
+          <li>Report Agent：生成业务报告</li>
+        </ul>
+
+        <div class="flow">
+          用户问题 → 意图解析 → 分析拆解 → SQL生成 → 数据计算 → 异常归因 → 自动报告输出
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>项目成果</h3>
+        <ul>
+          <li>分析耗时从数小时降至分钟级</li>
+          <li>减少 70% 重复性数据支持工作</li>
+          <li>支持自然语言查询</li>
+          <li>集成 Python 沙箱 + RAG 知识库</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">核心技术栈</h2>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>LLM Framework</h3>
+        <ul>
+          <li>OpenAI API</li>
+          <li>LangChain</li>
+          <li>AutoGen</li>
+          <li>CrewAI</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Agent 能力</h3>
+        <ul>
+          <li>ReAct 推理</li>
+          <li>Long-chain Reasoning</li>
+          <li>Tool Calling</li>
+          <li>Memory 管理</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>工程能力</h3>
+        <ul>
+          <li>Git / CI/CD</li>
+          <li>向量数据库</li>
+          <li>RAG 检索</li>
+          <li>自动化测试</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <h2>80%</h2>
+        <p>代码治理效率提升</p>
+      </div>
+
+      <div class="metric">
+        <h2>70%</h2>
+        <p>减少重复性数据支持</p>
+      </div>
+
+      <div class="metric">
+        <h2>500万+</h2>
+        <p>日均 Token 消耗</p>
+      </div>
+
+      <div class="metric">
+        <h2>30+</h2>
+        <p>团队成员实际使用</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    AI Agent Demo Website · Multi-Agent Workflow Showcase · 2026
+  </footer>
+
+</body>
+</html>
